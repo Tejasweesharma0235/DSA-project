@@ -1,12 +1,12 @@
-📦 Inventory Product Lookup and Ranking System
+Inventory Product Lookup and Ranking System
 
-📌 Project Overview
+Project Overview
 
 The Inventory Product Lookup and Ranking System is a data-structure-based project developed using the C programming language. It helps manage inventory products, search for products efficiently, and rank products based on their prices or other relevant criteria.
 
 The project demonstrates the practical implementation of Data Structures and Algorithms (DSA) in inventory management.
 
-🎯 Objectives
+Objectives
 
 - To manage product information efficiently.
 - To search products quickly using different searching techniques.
@@ -14,13 +14,13 @@ The project demonstrates the practical implementation of Data Structures and Alg
 - To rank products based on selected criteria.
 - To understand the real-world applications of data structures.
 
-🛠️ Technologies Used
+Technologies Used
 
 - Programming Language: C
 - IDE: Visual Studio Code
 - Concepts: Data Structures and Algorithms
 
-⚙️ Data Structures and Algorithms
+Data Structures and Algorithms
 
 The project uses the following concepts:
 
@@ -49,7 +49,7 @@ Sorts products efficiently according to the selected ranking criteria.
 
 Stores and manages multiple product records.
 
-✨ Key Features
+Key Features
 
 - Add and manage product details.
 - Search products by their ID.
@@ -58,7 +58,7 @@ Stores and manages multiple product records.
 - Rank products based on selected criteria.
 - Maintain product quantity and pricing information.
 
-🚀 How to Run the Project
+How to Run the Project
 
 1. Download or clone this repository.
 2. Open the project folder in Visual Studio Code.
@@ -78,7 +78,7 @@ Linux:
 
 ./inventory
 
-📚 Learning Outcomes
+Learning Outcomes
 
 Through this project, we learned:
 
@@ -89,7 +89,7 @@ Through this project, we learned:
 - Applying DSA concepts to real-world problems.
 - Improving problem-solving and programming skills.
 
-🔮 Future Enhancements
+Future Enhancements
 
 - Add a graphical user interface.
 - Integrate a database for permanent data storage.
@@ -98,10 +98,10 @@ Through this project, we learned:
 - Generate inventory reports.
 - Add low-stock notifications.
 
-👨‍💻 Project Type
+Project Type
 
 Academic Project – Data Structures and Algorithms (DSA)
 
-📝 Conclusion
+Conclusion
 
 The Inventory Product Lookup and Ranking System demonstrates how data structures and algorithms can make inventory management more efficient. It provides practical experience with searching, sorting, product organization, and ranking using the C programming language.
