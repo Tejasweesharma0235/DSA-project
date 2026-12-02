@@ -1,465 +1,107 @@
-# DSA-project
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#define MAX 100
-
-// Structure for product
-typedef struct Product {
-    int id;
-    char name[50];
-    float price;
-    int quantity;
-} Product;
-
-// BST Node
-typedef struct Node {
-    Product data;
-    struct Node *left;
-    struct Node *right;
-} Node;
-
-// Global array for binary search and heap sort
-Product products[MAX];
-int count = 0;
-
-// Function to create a new BST node
-Node* createNode(Product p) {
-    Node *newNode = (Node*)malloc(sizeof(Node));
-
-    if (newNode == NULL) {
-        printf("Memory allocation failed!\n");
-        exit(1);
-    }
-
-    newNode->data = p;
-    newNode->left = NULL;
-    newNode->right = NULL;
-
-    return newNode;
-}
-
-// 1. BINARY SEARCH TREE
-
-// Insert product into BST
-Node* insert(Node *root, Product p) {
-    if (root == NULL)
-        return createNode(p);
-
-    if (p.id < root->data.id)
-        root->left = insert(root->left, p);
-
-    else if (p.id > root->data.id)
-        root->right = insert(root->right, p);
-
-    else
-        printf("Product ID already exists!\n");
-
-    return root;
-}
-
-// Search product in BST
-Node* searchBST(Node *root, int id) {
-    if (root == NULL || root->data.id == id)
-        return root;
-
-    if (id < root->data.id)
-        return searchBST(root->left, id);
-
-    return searchBST(root->right, id);
-}
-
-// Find minimum node
-Node* findMin(Node *root) {
-    while (root != NULL && root->left != NULL)
-        root = root->left;
-
-    return root;
-}
-
-// Delete product from BST
-Node* deleteProduct(Node *root, int id) {
-    if (root == NULL)
-        return NULL;
-
-    if (id < root->data.id) {
-        root->left = deleteProduct(root->left, id);
-    }
-    else if (id > root->data.id) {
-        root->right = deleteProduct(root->right, id);
-    }
-    else {
-        // Case 1: No left child
-        if (root->left == NULL) {
-            Node *temp = root->right;
-            free(root);
-            return temp;
-        }
-
-        // Case 2: No right child
-        else if (root->right == NULL) {
-            Node *temp = root->left;
-            free(root);
-            return temp;
-        }
-
-        // Case 3: Two children
-        Node *temp = findMin(root->right);
-
-        root->data = temp->data;
-
-        root->right = deleteProduct(root->right,
-                                    temp->data.id);
-    }
-
-    return root;
-}
-
-// Store BST products in array using inorder traversal
-void inorderStore(Node *root) {
-    if (root == NULL)
-        return;
-
-    inorderStore(root->left);
-
-    if (count < MAX)
-        products[count++] = root->data;
-
-    inorderStore(root->right);
-}
-
-// Display product
-void displayProduct(Product p) {
-    printf("%-10d %-20s %-12.2f %-10d\n",
-           p.id, p.name, p.price, p.quantity);
-}
-
-// Display all products
-void displayAll(Node *root) {
-    count = 0;
-    inorderStore(root);
-
-    if (count == 0) {
-        printf("\nInventory is empty!\n");
-        return;
-    }
-
-    printf("\nID        NAME                 PRICE        QUANTITY\n");
-    printf("--------------------------------------------------------\n");
-
-    for (int i = 0; i < count; i++)
-        displayProduct(products[i]);
-}
-
-// 2. BINARY SEARCH
-
-void binarySearchProduct(Node *root) {
-    count = 0;
-    inorderStore(root);
-
-    if (count == 0) {
-        printf("\nInventory is empty!\n");
-        return;
-    }
-
-    int id;
-    printf("Enter Product ID to search: ");
-    scanf("%d", &id);
-
-    int low = 0;
-    int high = count - 1;
-    int found = 0;
-
-    while (low <= high) {
-        int mid = low + (high - low) / 2;
-
-        if (products[mid].id == id) {
-            printf("\nProduct Found!\n");
-            printf("ID        NAME                 PRICE        QUANTITY\n");
-            displayProduct(products[mid]);
-            found = 1;
-            break;
-        }
-        else if (products[mid].id < id)
-            low = mid + 1;
-        else
-            high = mid - 1;
-    }
-
-    if (!found)
-        printf("\nProduct not found!\n");
-}
-
-// 3. HEAP SORT
-
-// Compare products according to selected ranking
-int compare(Product a, Product b, int choice) {
-    if (choice == 1)
-        return a.price < b.price;
-
-    if (choice == 2)
-        return a.quantity < b.quantity;
-
-    return 0;
-}
-
-// Swap two products
-void swap(Product *a, Product *b) {
-    Product temp = *a;
-    *a = *b;
-    *b = temp;
-}
-
-// Heapify function
-void heapify(Product arr[], int n, int i, int choice) {
-    int largest = i;
-    int left = 2 * i + 1;
-    int right = 2 * i + 2;
-
-    if (left < n && compare(arr[left], arr[largest], choice))
-        largest = left;
-
-    if (right < n && compare(arr[right], arr[largest], choice))
-        largest = right;
-
-    if (largest != i) {
-        swap(&arr[i], &arr[largest]);
-        heapify(arr, n, largest, choice);
-    }
-}
-
-// Heap Sort function
-void heapSort(Product arr[], int n, int choice) {
-
-    // Build max heap
-    for (int i = n / 2 - 1; i >= 0; i--)
-        heapify(arr, n, i, choice);
-
-    // Extract elements
-    for (int i = n - 1; i > 0; i--) {
-        swap(&arr[0], &arr[i]);
-        heapify(arr, i, 0, choice);
-    }
-}
-
-// Rank products
-void rankProducts(Node *root) {
-    count = 0;
-    inorderStore(root);
-
-    if (count == 0) {
-        printf("\nInventory is empty!\n");
-        return;
-    }
-
-    int choice;
+📦 Inventory Product Lookup and Ranking System
 
-    printf("\n1. Rank by Price (Low to High)\n");
-    printf("2. Rank by Stock Quantity (Low to High)\n");
-    printf("Enter your choice: ");
-    scanf("%d", &choice);
+📌 Project Overview
 
-    if (choice != 1 && choice != 2) {
-        printf("Invalid choice!\n");
-        return;
-    }
+The Inventory Product Lookup and Ranking System is a data-structure-based project developed using the C programming language. It helps manage inventory products, search for products efficiently, and rank products based on their prices or other relevant criteria.
 
-    heapSort(products, count, choice);
+The project demonstrates the practical implementation of Data Structures and Algorithms (DSA) in inventory management.
 
-    printf("\n========== PRODUCT RANKING ==========\n");
+🎯 Objectives
 
-    if (choice == 1)
-        printf("Ranking based on Price:\n");
-    else
-        printf("Ranking based on Stock Quantity:\n");
+- To manage product information efficiently.
+- To search products quickly using different searching techniques.
+- To organize products using sorting algorithms.
+- To rank products based on selected criteria.
+- To understand the real-world applications of data structures.
 
-    printf("\nID        NAME                 PRICE        QUANTITY\n");
-    printf("--------------------------------------------------------\n");
+🛠️ Technologies Used
 
-    for (int i = 0; i < count; i++)
-        displayProduct(products[i]);
-}
+- Programming Language: C
+- IDE: Visual Studio Code
+- Concepts: Data Structures and Algorithms
 
-// Add product
-void addProduct(Node **root) {
-    Product p;
+⚙️ Data Structures and Algorithms
 
-    if (count >= MAX) {
-        printf("Maximum inventory capacity reached!\n");
-        return;
-    }
+The project uses the following concepts:
 
-    printf("\nEnter Product ID: ");
-    scanf("%d", &p.id);
+1. Structure
 
-    if (p.id <= 0) {
-        printf("Product ID must be positive!\n");
-        return;
-    }
+Stores product information such as:
 
-    if (searchBST(*root, p.id) != NULL) {
-        printf("Product ID already exists!\n");
-        return;
-    }
+- Product ID
+- Product Name
+- Price
+- Quantity
 
-    printf("Enter Product Name: ");
-    scanf(" %49[^\n]", p.name);
+2. Binary Search Tree (BST)
 
-    printf("Enter Product Price: ");
-    scanf("%f", &p.price);
+Organizes product records in a tree structure to support efficient searching and insertion.
 
-    printf("Enter Product Quantity: ");
-    scanf("%d", &p.quantity);
+3. Binary Search
 
-    if (p.price < 0 || p.quantity < 0) {
-        printf("Price and quantity cannot be negative!\n");
-        return;
-    }
+Helps find products in a sorted product collection.
 
-    *root = insert(*root, p);
+4. Heap Sort
 
-    printf("\nProduct added successfully!\n");
-}
+Sorts products efficiently according to the selected ranking criteria.
 
-// Delete product
-void removeProduct(Node **root) {
-    int id;
+5. Array
 
-    printf("\nEnter Product ID to delete: ");
-    scanf("%d", &id);
+Stores and manages multiple product records.
 
-    if (searchBST(*root, id) == NULL) {
-        printf("Product not found!\n");
-        return;
-    }
+✨ Key Features
 
-    *root = deleteProduct(*root, id);
-
-    printf("Product deleted successfully!\n");
-}
+- Add and manage product details.
+- Search products by their ID.
+- Display available inventory products.
+- Sort products according to price.
+- Rank products based on selected criteria.
+- Maintain product quantity and pricing information.
 
-// Update stock quantity
-void updateStock(Node *root) {
-    int id, quantity;
+🚀 How to Run the Project
 
-    printf("\nEnter Product ID: ");
-    scanf("%d", &id);
+1. Download or clone this repository.
+2. Open the project folder in Visual Studio Code.
+3. Make sure a C compiler (GCC) is installed.
+4. Open the terminal.
+5. Compile the source code:
 
-    Node *temp = searchBST(root, id);
-
-    if (temp == NULL) {
-        printf("Product not found!\n");
-        return;
-    }
-
-    printf("Current Quantity: %d\n", temp->data.quantity);
+gcc main.c -o inventory
 
-    printf("Enter New Quantity: ");
-    scanf("%d", &quantity);
+6. Run the program:
 
-    if (quantity < 0) {
-        printf("Quantity cannot be negative!\n");
-        return;
-    }
+Windows:
 
-    temp->data.quantity = quantity;
+inventory.exe
 
-    printf("Stock updated successfully!\n");
-}
+Linux:
 
-// Free allocated BST memory
-void freeTree(Node *root) {
-    if (root == NULL)
-        return;
+./inventory
 
-    freeTree(root->left);
-    freeTree(root->right);
-    free(root);
-}
+📚 Learning Outcomes
 
-// Main function
-int main() {
+Through this project, we learned:
 
-    Node *root = NULL;
-    int choice;
+- Implementation of structures in C.
+- Working with Binary Search Trees.
+- Understanding searching and sorting algorithms.
+- Using arrays for data management.
+- Applying DSA concepts to real-world problems.
+- Improving problem-solving and programming skills.
 
-    printf("\n========================================\n");
-    printf("   INVENTORY PRODUCT LOOKUP SYSTEM\n");
-    printf("========================================\n");
+🔮 Future Enhancements
 
-    do {
-        printf("\n--------------- MAIN MENU ---------------\n");
+- Add a graphical user interface.
+- Integrate a database for permanent data storage.
+- Add user authentication.
+- Implement advanced product ranking.
+- Generate inventory reports.
+- Add low-stock notifications.
 
-        printf("1. Add Product\n");
-        printf("2. Display All Products\n");
-        printf("3. Search Product (BST)\n");
-        printf("4. Search Product (Binary Search)\n");
-        printf("5. Delete Product\n");
-        printf("6. Rank Products using Heap Sort\n");
-        printf("7. Update Stock Quantity\n");
-        printf("8. Exit\n");
+👨‍💻 Project Type
 
-        printf("-----------------------------------------\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
+Academic Project – Data Structures and Algorithms (DSA)
 
-        switch (choice) {
+📝 Conclusion
 
-            case 1:
-                addProduct(&root);
-                break;
-
-            case 2:
-                displayAll(root);
-                break;
-
-            case 3: {
-                int id;
-
-                printf("Enter Product ID: ");
-                scanf("%d", &id);
-
-                Node *temp = searchBST(root, id);
-
-                if (temp != NULL) {
-                    printf("\nProduct Found!\n");
-                    printf("ID        NAME                 PRICE        QUANTITY\n");
-                    displayProduct(temp->data);
-                }
-                else {
-                    printf("Product not found!\n");
-                }
-                break;
-            }
-
-            case 4:
-                binarySearchProduct(root);
-                break;
-
-            case 5:
-                removeProduct(&root);
-                break;
-
-            case 6:
-                rankProducts(root);
-                break;
-
-            case 7:
-                updateStock(root);
-                break;
-
-            case 8:
-                printf("\nThank you for using Inventory System!\n");
-                break;
-
-            default:
-                printf("Invalid choice! Try again.\n");
-        }
-
-    } while (choice != 8);
-
-    freeTree(root);
-
-    return 0;
-}
+The Inventory Product Lookup and Ranking System demonstrates how data structures and algorithms can make inventory management more efficient. It provides practical experience with searching, sorting, product organization, and ranking using the C programming language.
